@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="color-scheme" content="dark light">
-  <title>آزمون آنلاین — آقای اکبری | مدرسه معرفت کلاس ۶/۱</title>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="color-scheme" content="dark light" />
+  <title>آزمون آنلاین — خانم قاسمی | مدرسه معارف کلاس ۴/۲</title>
   <style>
     /* ==================== BALANCED MODERN THEMES ==================== */
     :root {
@@ -95,8 +96,18 @@
     }
 
     body.light-theme .sidebar {
-      background: linear-gradient(180deg, #ffffff 0%, #f4f7ff 100%);
-      border-left: 1.5px solid rgba(79, 70, 229, 0.2);
+      background-color: #eef4ff;
+      background-image:
+        radial-gradient(circle at 88% 10%, rgba(99, 102, 241, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 16% 24%, rgba(236, 72, 153, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 84% 78%, rgba(16, 185, 129, 0.16) 0%, transparent 44%),
+        linear-gradient(160deg, #f3f7ff 0%, #eef5ff 50%, #f5f0ff 100%);
+      border-left: 1.5px solid rgba(79, 70, 229, 0.24);
+    }
+    body.light-theme .sidebar-student-card {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.16), rgba(14, 165, 233, 0.16));
+      border-color: rgba(79, 70, 229, 0.3);
     }
 
     body.light-theme .hub-header {
@@ -140,12 +151,59 @@
     }
 
     body.light-theme .side-btn {
-      background: #f4f7ff;
-      border-color: rgba(79, 70, 229, 0.16);
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(79, 70, 229, 0.2);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.08);
     }
-
     body.light-theme .side-btn:hover {
-      background: #e8efff;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(14, 165, 233, 0.16));
+      border-color: var(--accent);
+    }
+    body.light-theme .side-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 8px 20px var(--focus-glow);
+    }
+    body.light-theme .side-btn-mainexam {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(245, 158, 11, 0.18));
+      border: 1.5px solid rgba(239, 68, 68, 0.45);
+      color: #b91c1c;
+    }
+    body.light-theme .side-btn-mainexam:hover {
+      background: linear-gradient(135deg, #dc2626, #f59e0b);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    body.light-theme .side-btn-teacher {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.15), rgba(124, 58, 237, 0.15));
+      border: 1.5px solid rgba(79, 70, 229, 0.38);
+      color: #3730a3;
+    }
+    body.light-theme .side-btn-teacher:hover {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    body.light-theme .side-btn-designer {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(16, 185, 129, 0.16));
+      border: 1.5px solid rgba(2, 132, 199, 0.42);
+      color: #0369a1;
+    }
+    body.light-theme .side-btn-designer:hover {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    body.light-theme .side-btn-logout {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1.5px solid rgba(225, 29, 72, 0.4);
+      color: #be123c;
+    }
+    body.light-theme .side-btn-logout:hover {
+      background: #e11d48;
+      border-color: transparent;
+      color: #ffffff;
     }
 
     body.light-theme .option-btn,
@@ -1208,14 +1266,14 @@
 
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-top-row">
-    <span class="sidebar-logo">مدرسه معرفت • کلاس ۶/۱</span>
+    <span class="sidebar-logo">مدرسه معارف • کلاس ۴/۲</span>
     <button class="close-drawer-btn" aria-label="بستن" onclick="toggleSidebar(false)">✕</button>
   </div>
 
   <!-- Logged-in Student Info -->
   <div class="sidebar-student-card hidden" id="sidebar-student-card">
     <div class="sidebar-student-name">👤 <span id="sidebar-student-name"></span></div>
-    <div class="sidebar-student-class" id="sidebar-student-role">دانش‌آموز کلاس ۶/۱ مدرسه معرفت</div>
+    <div class="sidebar-student-class" id="sidebar-student-role">دانش‌آموز کلاس ۴/۲ مدرسه معارف</div>
   </div>
 
   <!-- 2. Exam / Practice Page -->
@@ -1264,14 +1322,16 @@
     <div class="home-stage">
       <div class="home-card">
         <div class="home-emblem">🎓</div>
-        <div class="school-badge-row">🏫 مدرسه معرفت &nbsp;•&nbsp; کلاس ۶/۱</div>
+        <div class="school-badge-row">🏫 مدرسه معارف &nbsp;•&nbsp; کلاس ۴/۲</div>
         <h1 class="home-title">ورود به پنل دانش‌آموز</h1>
 
         <div id="login-student-error" class="error-msg"></div>
 
         <div class="field">
           <label for="inp-student-code">کد اختصاصی ۴ رقمی</label>
-          <input type="text" id="inp-student-code" class="pin-input" inputmode="numeric" maxlength="5" placeholder="کد ۴ رقمی خود را وارد کنید" autocomplete="off" onkeydown="if(event.key==='Enter') loginStudent()">
+          <input type="text" id="inp-student-code" class="pin-input" inputmode="numeric" maxlength="5"
+                 placeholder="کد ۴ رقمی خود را وارد کنید" autocomplete="off"
+                 onkeydown="if(event.key==='Enter') loginStudent()" />
         </div>
 
         <button class="btn btn-primary btn-block" id="btn-student-login" style="margin-top: 8px; padding: 15px;" onclick="loginStudent()">
@@ -1286,7 +1346,7 @@
     <div class="hub-header">
       <div class="hub-welcome">سلام <span id="hub-student-name"></span> 👋</div>
       <div class="hub-meta">
-        <span>🏫 مدرسه معرفت — کلاس ۶/۱</span>
+        <span>🏫 مدرسه معارف — کلاس ۴/۲</span>
         <span>•</span>
         <span>درس مورد نظرت رو انتخاب کن</span>
       </div>
@@ -1309,7 +1369,7 @@
 
       <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-outline btn-sm" id="btn-select-all-units" onclick="selectAllReadyChapters()">انتخاب همه موارد فعال</button>
-        <button class="btn btn-primary" id="btn-build-questions" onclick="openModeSelectScreen()" disabled="">
+        <button class="btn btn-primary" id="btn-build-questions" onclick="openModeSelectScreen()" disabled>
           ✨ ساخت سوالات
         </button>
       </div>
@@ -1329,7 +1389,7 @@
       <div class="qcount-box">
         <div style="font-size:0.88rem; font-weight:800; color:var(--text-soft);">تعداد سوالات دلخواه (۵ تا ۵۰ سوال):</div>
         <div class="qcount-val"><span id="student-qcount-display">۲۰</span> سوال</div>
-        <input type="range" id="student-qcount-slider" class="qcount-slider" min="5" max="50" value="20" oninput="onStudentQCountChange(this.value)">
+        <input type="range" id="student-qcount-slider" class="qcount-slider" min="5" max="50" value="20" oninput="onStudentQCountChange(this.value)" />
         <div class="qcount-presets">
           <button class="btn btn-outline btn-xs" onclick="setStudentQCount(10)">۱۰ سوال</button>
           <button class="btn btn-outline btn-xs" onclick="setStudentQCount(20)">۲۰ سوال</button>
@@ -1432,12 +1492,12 @@
       <div class="report-badge" id="report-desc-grade"></div>
       <div style="font-size: 0.98rem; margin-top: 6px; font-weight: 800;" id="report-score20"></div>
       <div id="report-coins-earned" class="coins-earned-pill hidden"></div>
-      <br>
+      <br />
       <div id="report-sync-badge" class="sync-status-pill hidden"></div>
     </div>
 
     <div id="sim-disclaimer-box" class="sim-disclaimer hidden">
-      ℹ️ توجه: این آزمون «شبیه‌ساز امتحان» بود؛ کارنامه‌ی آن برای بررسی تمرین شما در پنل آقای اکبری ثبت می‌شود اما در نمره‌ی آزمون اصلی تاثیری ندارد.
+      ℹ️ توجه: این آزمون «شبیه‌ساز امتحان» بود؛ کارنامه‌ی آن برای بررسی تمرین شما در پنل خانم قاسمی ثبت می‌شود اما در نمره‌ی آزمون اصلی تاثیری ندارد.
     </div>
 
     <div class="stats-grid">
@@ -1465,7 +1525,7 @@
   <section id="screen-leaderboard" class="hidden anim-enter">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <div class="card-title" style="margin-bottom:0;">🏆 جدول رتبه‌بندی امتیازات کلاس ۶/۱</div>
+        <div class="card-title" style="margin-bottom:0;">🏆 جدول رتبه‌بندی امتیازات کلاس ۴/۲</div>
         <div style="display:flex; gap:7px; flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" onclick="goHomeFromSidebar()">➡ بازگشت به صفحه آزمون</button>
           <button class="btn btn-outline btn-sm" onclick="refreshLeaderboard()">🔄 به‌روزرسانی</button>
@@ -1497,7 +1557,7 @@
   <section id="screen-teacher" class="hidden anim-enter">
     <div class="panel-banner">
       <div style="font-size: 1.3rem; font-weight: 900;">👨‍🏫 پنل اختصاصی معلم</div>
-      <div style="font-size: 0.9rem; opacity: 0.92; margin-top: 4px;">آقای حسین اکبری • مدرسه معرفت — کلاس ۶/۱</div>
+      <div style="font-size: 0.9rem; opacity: 0.92; margin-top: 4px;">خانم قاسمی • مدرسه معارف — کلاس ۴/۲</div>
     </div>
 
     <div class="card">
@@ -1526,19 +1586,19 @@
           <div class="form-grid">
             <div class="field">
               <label for="room-qcount">تعداد سوالات (۵ تا ۵۰):</label>
-              <input type="number" id="room-qcount" min="5" max="50" value="20">
+              <input type="number" id="room-qcount" min="5" max="50" value="20" />
             </div>
             <div class="field">
               <label for="room-time">زمان آزمون به دقیقه (۱ تا ۱۲۰):</label>
-              <input type="number" id="room-time" min="1" max="120" value="25">
+              <input type="number" id="room-time" min="1" max="120" value="25" />
             </div>
           </div>
 
           <div class="checkbox-row" id="room-types-box" style="margin-top:4px;">
-            <label><input type="checkbox" id="room-type-mc" checked=""> <span id="lbl-room-mc">تستی (۷۰٪)</span></label>
-            <label id="wrap-room-fill"><input type="checkbox" id="room-type-fill" checked=""> <span id="lbl-room-fill">جای‌خالی (۲۰٪)</span></label>
-            <label id="wrap-room-tf"><input type="checkbox" id="room-type-tf" checked=""> <span id="lbl-room-tf">صحیح و غلط (۱۰٪)</span></label>
-            <label id="wrap-room-desc" class="hidden"><input type="checkbox" id="room-type-desc" checked=""> <span id="lbl-room-desc">تشریحی (۵۰٪)</span></label>
+            <label><input type="checkbox" id="room-type-mc" checked /> <span id="lbl-room-mc">تستی (۷۰٪)</span></label>
+            <label id="wrap-room-fill"><input type="checkbox" id="room-type-fill" checked /> <span id="lbl-room-fill">جای‌خالی (۲۰٪)</span></label>
+            <label id="wrap-room-tf"><input type="checkbox" id="room-type-tf" checked /> <span id="lbl-room-tf">صحیح و غلط (۱۰٪)</span></label>
+            <label id="wrap-room-desc" class="hidden"><input type="checkbox" id="room-type-desc" checked /> <span id="lbl-room-desc">تشریحی (۵۰٪)</span></label>
           </div>
 
           <button class="btn btn-primary btn-block" onclick="createMainExamRoom()">🚀 برگزاری آزمون و دریافت کد ۳ رقمی</button>
@@ -1558,7 +1618,7 @@
         <div id="cloud-fetch-feedback" style="margin-bottom: 12px;"></div>
 
         <div class="stats-grid">
-          <div class="stat-box"><div class="stat-val" id="t-roster-total">۰</div><div class="stat-lbl">کل دانش‌آموزان ۶/۱</div></div>
+          <div class="stat-box"><div class="stat-val" id="t-roster-total">۰</div><div class="stat-lbl">کل دانش‌آموزان ۴/۲</div></div>
           <div class="stat-box"><div class="stat-val" style="color:var(--accent-2)" id="t-exams-total">۰</div><div class="stat-lbl" id="t-exams-lbl">تعداد آزمون‌ها</div></div>
           <div class="stat-box"><div class="stat-val" style="color:var(--success)" id="t-avg">۰</div><div class="stat-lbl">میانگین کلاس</div></div>
           <div class="stat-box"><div class="stat-val" style="color:var(--warning)" id="t-active-students">۰</div><div class="stat-lbl">شرکت‌کنندگان</div></div>
@@ -1584,15 +1644,15 @@
       <!-- TAB 3: MANAGE STUDENTS -->
       <div id="teacher-tab-roster-manage" class="hidden">
         <div class="add-student-box">
-          <div style="font-weight:900; font-size:0.98rem; margin-bottom:12px;">➕ افزودن دانش‌آموز جدید به کلاس ۶/۱</div>
+          <div style="font-weight:900; font-size:0.98rem; margin-bottom:12px;">➕ افزودن دانش‌آموز جدید به کلاس ۴/۲</div>
           <div class="form-grid">
             <div class="field" style="margin-bottom:10px;">
               <label for="new-stu-name">نام و نام خانوادگی</label>
-              <input type="text" id="new-stu-name" placeholder="مثلاً: رضا احمدی">
+              <input type="text" id="new-stu-name" placeholder="مثلاً: رضا احمدی" />
             </div>
             <div class="field" style="margin-bottom:10px;">
               <label for="new-stu-code">کد ۴ رقمی اختصاصی</label>
-              <input type="text" id="new-stu-code" inputmode="numeric" maxlength="4" dir="ltr" placeholder="مثلاً: 4821">
+              <input type="text" id="new-stu-code" inputmode="numeric" maxlength="4" dir="ltr" placeholder="مثلاً: 4821" />
             </div>
           </div>
           <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:4px;">
@@ -1627,7 +1687,7 @@
       <div id="teacher-tab-cloud" class="hidden">
         <div class="field">
           <label for="set-cloud-url">آدرس وب‌اپ گوگل‌شیت (Google Apps Script URL):</label>
-          <input type="url" id="set-cloud-url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+          <input type="url" id="set-cloud-url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
           <button class="btn btn-success btn-sm" onclick="saveCloudUrl()">💾 ذخیره و اتصال</button>
@@ -1636,7 +1696,7 @@
         <div id="cloud-save-feedback"></div>
         <div style="margin-top:16px; background:var(--input-bg); padding:14px; border-radius:14px; border:1px solid var(--border);">
           <strong style="display:block; margin-bottom:8px; font-size:0.88rem;">کد آپدیت‌شده گوگل‌شیت (پشتیبانی از آزمون اصلی، اتاق ۳ رقمی و امتیازات):</strong>
-          <textarea id="apps-script-code" class="code-box" readonly=""></textarea>
+          <textarea id="apps-script-code" class="code-box" readonly></textarea>
           <div style="margin-top:10px;">
             <button class="btn btn-outline btn-sm" onclick="copyAppsScriptCode()">📋 کپی کد</button>
           </div>
@@ -1663,11 +1723,11 @@
           <a class="messenger-card messenger-shad" href="https://shad.ir/Easyhossein" target="_blank" rel="noopener noreferrer">
             <div class="messenger-icon-box" aria-hidden="true">
               <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="6" width="40" height="32" rx="12" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.6"></rect>
-                <path d="M16 38L12 44L22 38" fill="#ffffff"></path>
-                <path d="M24 14L35 19.5L24 25L13 19.5L24 14Z" fill="#ffffff"></path>
-                <path d="M17.5 22.5V27.2C17.5 28.8 20.4 30.2 24 30.2C27.6 30.2 30.5 28.8 30.5 27.2V22.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"></path>
-                <circle cx="34.5" cy="24.5" r="1.8" fill="#fde047"></circle>
+                <rect x="4" y="6" width="40" height="32" rx="12" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.6"/>
+                <path d="M16 38L12 44L22 38" fill="#ffffff"/>
+                <path d="M24 14L35 19.5L24 25L13 19.5L24 14Z" fill="#ffffff"/>
+                <path d="M17.5 22.5V27.2C17.5 28.8 20.4 30.2 24 30.2C27.6 30.2 30.5 28.8 30.5 27.2V22.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="34.5" cy="24.5" r="1.8" fill="#fde047"/>
               </svg>
             </div>
             <div class="messenger-title">پیام‌رسان شاد</div>
@@ -1682,8 +1742,8 @@
           <a class="messenger-card messenger-bale" href="https://ble.ir/easyakbary" target="_blank" rel="noopener noreferrer">
             <div class="messenger-icon-box" aria-hidden="true">
               <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M24 6C13.5 6 5 13.6 5 23C5 27.4 6.9 31.4 10 34.4L8 42L16.4 38.6C18.8 39.5 21.3 40 24 40C34.5 40 43 32.4 43 23C43 13.6 34.5 6 24 6Z" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"></path>
-                <path d="M16.5 23.5L21.8 28.8L32.5 17.8" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M24 6C13.5 6 5 13.6 5 23C5 27.4 6.9 31.4 10 34.4L8 42L16.4 38.6C18.8 39.5 21.3 40 24 40C34.5 40 43 32.4 43 23C43 13.6 34.5 6 24 6Z" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M16.5 23.5L21.8 28.8L32.5 17.8" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
             <div class="messenger-title">پیام‌رسان بله</div>
@@ -1712,7 +1772,8 @@
     </div>
     <div class="field">
       <label for="inp-teacher-pass">رمز پنل معلم را وارد کنید:</label>
-      <input type="password" id="inp-teacher-pass" inputmode="numeric" placeholder="رمز ۴ رقمی" onkeydown="if(event.key==='Enter') verifyTeacherPass()">
+      <input type="password" id="inp-teacher-pass" inputmode="numeric" placeholder="رمز ۴ رقمی"
+             onkeydown="if(event.key==='Enter') verifyTeacherPass()" />
     </div>
     <div id="login-error" class="error-msg"></div>
     <button class="btn btn-primary btn-block" onclick="verifyTeacherPass()">ورود</button>
@@ -1737,9 +1798,9 @@
       <h3>✏️ ویرایش مشخصات دانش‌آموز</h3>
       <button class="modal-close" onclick="closeModal('modal-edit-student')">✕</button>
     </div>
-    <input type="hidden" id="edit-stu-id">
-    <div class="field"><label for="edit-stu-name">نام و نام خانوادگی</label><input type="text" id="edit-stu-name"></div>
-    <div class="field"><label for="edit-stu-code">کد ۴ رقمی اختصاصی</label><input type="text" id="edit-stu-code" inputmode="numeric" maxlength="4" dir="ltr"></div>
+    <input type="hidden" id="edit-stu-id" />
+    <div class="field"><label for="edit-stu-name">نام و نام خانوادگی</label><input type="text" id="edit-stu-name" /></div>
+    <div class="field"><label for="edit-stu-code">کد ۴ رقمی اختصاصی</label><input type="text" id="edit-stu-code" inputmode="numeric" maxlength="4" dir="ltr" /></div>
     <div id="edit-stu-error" class="error-msg"></div>
     <div style="display:flex; gap:10px;">
       <button class="btn btn-outline btn-sm" onclick="fillRandomCode('edit-stu-code')">🎲 کد جدید</button>
@@ -1819,10 +1880,10 @@ const DEFAULT_CONFIG = {
     "fill": true,
     "tf": true
   },
-  "schoolName": "معرفت",
-  "className": "۶/۱",
-  "teacherName": "حسین اکبری",
-  "cloudUrl": "https://script.google.com/macros/s/AKfycbz5Ha5RMXW7z8LJRdFUSLZijdcgbkKYmjJ2vGf-6JRQt0AGHoxkZNw8BS27LitZDE7ScA/exec",
+  "schoolName": "معارف",
+  "className": "۴/۲",
+  "teacherName": "خانم قاسمی",
+  "cloudUrl": "",
   "activeRoom": null,
   "students": [
     {
@@ -1984,28 +2045,22 @@ const DEFAULT_CONFIG = {
       "id": "s32",
       "name": "پرهام رضایی",
       "code": "6419"
-    },
-    {
-      "id": "s_1797769107676_57",
-      "name": "تست",
-      "code": "9898"
     }
-  ],
-  "activeRooms": []
+  ]
 };
 /*__DEFAULT_CONFIG_END__*/
 
 const TEACHER_PASS = "7401";
 const ADMIN_STUDENT_CODE = "74001";
-const LS_SETTINGS_KEY = "marefat61_settings_v7";
-const LS_RESULTS_KEY = "marefat61_results_v2";
-const LS_MY_REPORTS_KEY = "marefat61_myreports_v2";
-const LS_COINS_KEY = "marefat61_coins_v1";
-const LS_COINS_BYSUB_KEY = "marefat61_coins_bysub_v1";
-const LS_RESET_TOKEN_KEY = "marefat61_reset_token_v1";
-const LS_THEME_KEY = "marefat61_theme_v2";
-const LS_ACTIVE_MAIN_EXAMS_KEY = "marefat61_active_main_exams_v1";
-const LS_ACTIVE_SIM_EXAMS_KEY = "marefat61_active_sim_exams_v1";
+const LS_SETTINGS_KEY = "maaref42_settings_v7";
+const LS_RESULTS_KEY = "maaref42_results_v2";
+const LS_MY_REPORTS_KEY = "maaref42_myreports_v2";
+const LS_COINS_KEY = "maaref42_coins_v1";
+const LS_COINS_BYSUB_KEY = "maaref42_coins_bysub_v1";
+const LS_RESET_TOKEN_KEY = "maaref42_reset_token_v1";
+const LS_THEME_KEY = "maaref42_theme_v2";
+const LS_ACTIVE_MAIN_EXAMS_KEY = "maaref42_active_main_exams_v1";
+const LS_ACTIVE_SIM_EXAMS_KEY = "maaref42_active_sim_exams_v1";
 
 let activeConfig = loadActiveConfig();
 let loggedInStudent = null;
@@ -2317,7 +2372,7 @@ function updateHeaderAndSidebarUI() {
 
   if (loggedInStudent) {
     document.getElementById('sidebar-student-name').textContent = loggedInStudent.name;
-    if (roleEl) roleEl.textContent = loggedInStudent.isAdmin ? '👑 مدیر سایت • کلاس ۶/۱ مدرسه معرفت' : 'دانش‌آموز کلاس ۶/۱ مدرسه معرفت';
+    if (roleEl) roleEl.textContent = loggedInStudent.isAdmin ? '👑 مدیر سایت • کلاس ۴/۲ مدرسه معارف' : 'دانش‌آموز کلاس ۴/۲ مدرسه معارف';
     card.classList.remove('hidden');
     logoutBtn.classList.remove('hidden');
     coinsTop.classList.remove('hidden');
@@ -2815,7 +2870,7 @@ async function loginStudent() {
 
   const found = (activeConfig.students || []).find(s => String(s.code) === raw);
   if (!found) {
-    errEl.textContent = `این کد در کلاس ${activeConfig.className || '۶/۱'} مدرسه ${activeConfig.schoolName || 'معرفت'} وجود ندارد!`;
+    errEl.textContent = `این کد در کلاس ${activeConfig.className || '۴/۲'} مدرسه ${activeConfig.schoolName || 'معارف'} وجود ندارد!`;
     errEl.style.display = 'block';
     return;
   }
@@ -3006,7 +3061,7 @@ async function openMainExamModal() {
     return;
   }
   const body = document.getElementById('main-exam-modal-body');
-  body.innerHTML = `<div class="alert-box alert-ok">⏳ در حال بررسی آزمون‌های فعال آقای اکبری...</div>`;
+  body.innerHTML = `<div class="alert-box alert-ok">⏳ در حال بررسی آزمون‌های فعال خانم قاسمی...</div>`;
   openModal('modal-main-exam');
 
   await fetchPublicCloudState();
@@ -3015,7 +3070,7 @@ async function openMainExamModal() {
   if (!rooms.length) {
     body.innerHTML = `
       <div style="font-size:2.4rem; margin-bottom:10px;">📭</div>
-      <div class="alert-box alert-warn" style="font-size:0.98rem;">آقای اکبری هنوز آزمونی برای شما در نظر نگرفته.</div>
+      <div class="alert-box alert-warn" style="font-size:0.98rem;">خانم قاسمی هنوز آزمونی برای شما در نظر نگرفته.</div>
       <button class="btn btn-outline btn-sm" style="margin-top:14px;" onclick="openMainExamModal()">🔄 بررسی مجدد</button>
     `;
     return;
@@ -3028,7 +3083,7 @@ async function openMainExamModal() {
   body.innerHTML = `
     ${countHint}
     <div style="margin-bottom:12px; font-size:0.9rem; color:var(--text-soft);">
-      کد ۳ رقمی اتاق آزمون را که آقای اکبری اعلام کرده وارد کن:<br>
+      کد ۳ رقمی اتاق آزمون را که خانم قاسمی اعلام کرده وارد کن:<br>
       <small style="color:var(--muted);">⏱ زمان آزمون دقیقاً از لحظه‌ی ورود تو آغاز می‌شود.</small>
     </div>
     <div id="room-join-error" class="error-msg"></div>
@@ -3048,7 +3103,7 @@ function joinMainExamRoom() {
   const rooms = getActiveRooms();
 
   if (!rooms.length) {
-    errEl.textContent = 'آقای اکبری هنوز آزمونی برای شما در نظر نگرفته.';
+    errEl.textContent = 'خانم قاسمی هنوز آزمونی برای شما در نظر نگرفته.';
     errEl.style.display = 'block';
     return;
   }
@@ -41489,11 +41544,11 @@ function finishExam(opts = {}) {
     const isMain = currentExam.mode === 'main';
     if (!loggedInStudent || !loggedInStudent.isAdmin) saveResultLocally(record);
     if (activeConfig.cloudUrl && activeConfig.cloudUrl.startsWith('http') && (!loggedInStudent || !loggedInStudent.isAdmin)) {
-      syncBadge.textContent = isMain ? '☁️ در حال ثبت خودکار نمره آزمون اصلی...' : '☁️ در حال ثبت کارنامه شبیه‌ساز برای آقای اکبری...';
+      syncBadge.textContent = isMain ? '☁️ در حال ثبت خودکار نمره آزمون اصلی...' : '☁️ در حال ثبت کارنامه شبیه‌ساز برای خانم قاسمی...';
       syncBadge.classList.remove('hidden');
       sendResultToCloud(record).then(ok => {
         if (ok) {
-          syncBadge.textContent = isMain ? '✅ نمره آزمون اصلی شما برای آقای اکبری ثبت شد' : '✅ کارنامه شبیه‌ساز شما در پنل آقای اکبری ثبت شد';
+          syncBadge.textContent = isMain ? '✅ نمره آزمون اصلی شما برای خانم قاسمی ثبت شد' : '✅ کارنامه شبیه‌ساز شما در پنل خانم قاسمی ثبت شد';
         } else {
           syncBadge.textContent = '⚠️ خطا در ارسال خودکار';
         }
@@ -42046,7 +42101,7 @@ function renderManageStudentsTable() {
 }
 
 function copyCodesSheet() {
-  const txt = `لیست کدهای ورود کلاس ۶/۱ مدرسه معرفت:\n\n` + (activeConfig.students || []).map((s, i) => `${toFa(i + 1)}. ${s.name} : ${toFa(s.code)}`).join('\n');
+  const txt = `لیست کدهای ورود کلاس ۴/۲ مدرسه معارف:\n\n` + (activeConfig.students || []).map((s, i) => `${toFa(i + 1)}. ${s.name} : ${toFa(s.code)}`).join('\n');
   copyTextSafe(txt).then(() => showToast('📋 لیست کپی شد!'));
 }
 
@@ -42244,7 +42299,7 @@ function exportCSV() {
   const rows = [['ردیف', 'نام دانش‌آموز', 'نوع آزمون', 'عنوان آزمون', 'درست', 'کل', 'نمره از ۲۰', 'توصیفی', 'زمان (ثانیه)', 'تاریخ']];
   list.forEach((r, i) => rows.push([i + 1, r.name, inferExamMode(r) === 'simulator' ? 'شبیه‌ساز امتحان' : 'آزمون اصلی', r.examTitle || '', r.correct, r.total, r.score20, getDescriptiveGrade(r.score20, r.correct, r.total).label, r.durationSec || 0, r.dateStr || '']));
   const csv = '\uFEFF' + rows.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'nomarat-marefat-6-1.csv'; a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'nomarat-maaref-4-2.csv'; a.click();
   showToast('📥 فایل اکسل دانلود شد!');
 }
 
@@ -42314,4 +42369,6 @@ const INITIAL_HTML_SNAPSHOT = '<!DOCTYPE html>\n' + document.documentElement.out
 applySavedTheme();
 updateHeaderAndSidebarUI();
 fetchPublicCloudState();
-</script></body></html>
+</script>
+</body>
+</html>
