@@ -1673,7 +1673,8 @@
         </div>
 
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
-          <button class="btn btn-success btn-sm" onclick="refreshOnlineStudentsList()">🔄 دریافت آنلاین لیست</button>
+          <button class="btn btn-success btn-sm" onclick="syncStudentsToCloud('✅ لیست فعلی دانش‌آموزان روی گوگل‌شیت ذخیره شد!')">☁️ ثبت این لیست روی گوگل‌شیت</button>
+          <button class="btn btn-outline btn-sm" onclick="refreshOnlineStudentsList()">🔄 دریافت آنلاین لیست</button>
           <button class="btn btn-outline btn-sm" onclick="copyCodesSheet()">📋 کپی لیست اسم و کدها</button>
           <button class="btn btn-primary btn-sm" onclick="downloadConfiguredHtml()">⬇️ دانلود فایل با این لیست</button>
         </div>
@@ -2072,7 +2073,7 @@ const DEFAULT_CONFIG = {
 
 const TEACHER_PASS = "1357";
 const ADMIN_STUDENT_CODE = "74001";
-const LS_SETTINGS_KEY = "maaref42_settings_v7";
+const LS_SETTINGS_KEY = "maaref42_settings_v8";
 const LS_RESULTS_KEY = "maaref42_results_v2";
 const LS_MY_REPORTS_KEY = "maaref42_myreports_v2";
 const LS_COINS_KEY = "maaref42_coins_v1";
@@ -2116,6 +2117,17 @@ function setActiveRoomsLocal(rooms) {
   activeConfig.activeRooms = clean;
   activeConfig.activeRoom = clean.length ? clean : null;
   persistConfig();
+}
+
+let cloudRosterNeedsPush = false;
+function isCloudRosterCurrent(list) {
+  if (!Array.isArray(list) || !list.length) return false;
+  const defNames = new Set((DEFAULT_CONFIG.students || []).map(s => normalizeFaName(s.name)));
+  let hits = 0;
+  for (const s of list) {
+    if (s && defNames.has(normalizeFaName(s.name))) hits++;
+  }
+  return hits >= 2;
 }
 
 /* ==================== SUBJECTS CATALOG ==================== */
@@ -2859,9 +2871,12 @@ async function fetchPublicCloudState() {
         const incoming = ('activeRooms' in data && data.activeRooms !== null) ? data.activeRooms : data.activeRoom;
         setActiveRoomsLocal(incoming);
       }
-      if (Array.isArray(data.students)) {
+      if (Array.isArray(data.students) && isCloudRosterCurrent(data.students)) {
         activeConfig.students = data.students;
         persistConfig();
+        cloudRosterNeedsPush = false;
+      } else {
+        cloudRosterNeedsPush = true;
       }
       return true;
     }
@@ -28692,7 +28707,11 @@ function openTeacherPanel() {
   showScreen('screen-teacher');
 
   // Single sequential cloud sync: public state (resetToken + rooms + students) first, then official results
-  fetchPublicCloudState().then(() => {
+  fetchPublicCloudState().then(async (ok) => {
+    if (ok && cloudRosterNeedsPush) {
+      cloudRosterNeedsPush = false;
+      await syncStudentsToCloud('✅ لیست جدید کلاس ۴/۲ به‌طور خودکار روی گوگل‌شیت ثبت شد!');
+    }
     renderTeacherActiveRoomBox();
     renderManageStudentsTable();
     renderTeacherRosterTable();
