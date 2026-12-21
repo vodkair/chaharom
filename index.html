@@ -1244,6 +1244,330 @@
     .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(110px); background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; padding: 12px 24px; border-radius: 999px; font-size: 0.92rem; font-weight: 800; z-index: 200; transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); text-align: center; max-width: 92vw; }
     .toast.show { transform: translateX(-50%) translateY(0); }
     .hidden { display: none !important; }
+
+    /* ==================== BEAUTIFUL PDF REPORT EXPORT & PRINT ==================== */
+    .pdf-preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 180;
+      background: rgba(8, 12, 26, 0.92);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+      padding: 0 12px 36px;
+      display: none;
+    }
+    .pdf-preview-overlay.open { display: block; }
+
+    .pdf-preview-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      max-width: 810px;
+      margin: 0 auto 16px;
+      padding: 12px 14px;
+      background: rgba(20, 28, 52, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: none;
+      border-radius: 0 0 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .pdf-toolbar-tip {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      text-align: right;
+    }
+    .pdf-toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    #pdf-print-sheet {
+      max-width: 794px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+      direction: rtl;
+      text-align: right;
+      font-family: 'Vazirmatn', 'IRANSans', 'Segoe UI', 'Tahoma', sans-serif;
+    }
+
+    .pdf-banner {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 52%, #0284c7 100%);
+      color: #ffffff;
+      padding: 24px 26px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .pdf-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.25) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .pdf-banner-inner { position: relative; z-index: 1; }
+    .pdf-school-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .pdf-main-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+    .pdf-exam-subtitle {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #e0f2fe;
+      margin-bottom: 10px;
+    }
+    .pdf-meta-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0.94;
+    }
+
+    .pdf-body {
+      padding: 20px 22px 22px;
+      background: #ffffff;
+    }
+
+    .pdf-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) { .pdf-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .pdf-kpi-card {
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .pdf-kpi-card.kpi-blue   { background: #eff6ff; border-color: #bfdbfe; }
+    .pdf-kpi-card.kpi-indigo { background: #eef2ff; border-color: #c7d2fe; }
+    .pdf-kpi-card.kpi-green  { background: #ecfdf5; border-color: #a7f3d0; }
+    .pdf-kpi-card.kpi-amber  { background: #fffbeb; border-color: #fde68a; }
+    .pdf-kpi-val {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+    .pdf-kpi-card.kpi-blue .pdf-kpi-val   { color: #1d4ed8; }
+    .pdf-kpi-card.kpi-indigo .pdf-kpi-val { color: #4338ca; }
+    .pdf-kpi-card.kpi-green .pdf-kpi-val  { color: #047857; }
+    .pdf-kpi-card.kpi-amber .pdf-kpi-val  { color: #b45309; }
+    .pdf-kpi-lbl {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #475569;
+      margin-top: 3px;
+    }
+
+    .pdf-podium-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #f0f9ff 100%);
+      border: 1.5px solid #fcd34d;
+      border-radius: 16px;
+      padding: 13px 14px 14px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    .pdf-podium-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+    .pdf-podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    @media (max-width: 520px) { .pdf-podium-grid { grid-template-columns: 1fr; } }
+    .pdf-podium-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 10px 8px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .pdf-podium-card.rank-1 { border-color: #f59e0b; background: linear-gradient(180deg, #fffdf5 0%, #fef9c3 100%); }
+    .pdf-podium-card.rank-2 { border-color: #94a3b8; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); }
+    .pdf-podium-card.rank-3 { border-color: #d97706; background: linear-gradient(180deg, #ffffff 0%, #ffedd5 100%); }
+    .pdf-podium-medal { font-size: 1.25rem; line-height: 1.2; }
+    .pdf-podium-name { font-size: 0.88rem; font-weight: 900; color: #0f172a; margin: 3px 0 2px; }
+    .pdf-podium-score { font-size: 0.8rem; font-weight: 800; color: #4338ca; }
+
+    .pdf-table-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+    }
+    .pdf-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 0;
+      font-size: 0.84rem;
+    }
+    .pdf-table thead th {
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 800;
+      padding: 10px 8px;
+      text-align: center;
+      border-bottom: 2px solid #4f46e5;
+    }
+    .pdf-table tbody td {
+      padding: 8px 7px;
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .pdf-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .pdf-table tbody tr.pdf-row-top { background: #fefce8; }
+    .pdf-table tbody tr.pdf-row-absent td { color: #64748b; background: #f8fafc; }
+    .pdf-name-cell { text-align: right !important; padding-right: 12px !important; font-weight: 800 !important; color: #0f172a; }
+
+    .pdf-score-chip {
+      display: inline-block;
+      min-width: 48px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      background: #eef2ff;
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+    }
+    .pdf-grade-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pg-kh { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .pg-k  { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .pg-gh { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .pg-n  { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+    .pg-ab { background: #f1f5f9; color: #64748b; border: 1px solid #cbd5e1; }
+
+    .pdf-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .pdf-bar-track {
+      width: 64px;
+      height: 7px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .pdf-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .pdf-bar-pct {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #334155;
+      min-width: 30px;
+    }
+
+    .pdf-footer {
+      padding: 13px 20px;
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 9mm; }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body.printing-pdf {
+        background: #ffffff !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body.printing-pdf > *:not(#pdf-preview-overlay) {
+        display: none !important;
+      }
+      body.printing-pdf #pdf-preview-overlay {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      body.printing-pdf .pdf-preview-toolbar {
+        display: none !important;
+      }
+      body.printing-pdf #pdf-print-sheet {
+        max-width: 100% !important;
+        border-radius: 12px !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      body.printing-pdf .pdf-kpi-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+      body.printing-pdf .pdf-podium-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+      body.printing-pdf .pdf-table tbody tr,
+      body.printing-pdf .pdf-podium-box,
+      body.printing-pdf .pdf-kpi-grid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1620,7 +1944,7 @@
       <div id="teacher-tab-roster-results" class="hidden">
         <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
           <button class="btn btn-success btn-sm" onclick="fetchCloudResults()">🔄 دریافت آنلاین نمرات</button>
-          <button class="btn btn-primary btn-sm" onclick="exportCSV()">📥 خروجی اکسل</button>
+          <button class="btn btn-primary btn-sm" onclick="openPdfExportModal()">📄 خروجی PDF کارنامه</button>
           <button class="btn btn-danger btn-sm" onclick="openConfirmResetModal()">🔄 ریست کل سکه‌ها و کارنامه‌ها</button>
         </div>
         <div class="subject-filter-bar" id="teacher-mode-filter" style="margin-bottom:8px;"></div>
@@ -1877,6 +2201,53 @@
     </div>
     <div id="detail-modal-body"></div>
   </div>
+</div>
+
+<!-- PDF Export Options Modal -->
+<div class="modal-backdrop" id="modal-pdf-export">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📄 خروجی PDF کارنامه کلاس</h3>
+      <button class="modal-close" onclick="closeModal('modal-pdf-export')">✕</button>
+    </div>
+
+    <div class="field">
+      <label for="pdf-exam-select">انتخاب آزمون برای کارنامه:</label>
+      <select id="pdf-exam-select"></select>
+    </div>
+
+    <div class="field">
+      <label for="pdf-sort-select">ترتیب نمایش دانش‌آموزان:</label>
+      <select id="pdf-sort-select">
+        <option value="rank">🏆 بر اساس رتبه و نمره (بالاترین به پایین‌ترین)</option>
+        <option value="roster">📋 بر اساس ترتیب لیست کلاس (الفبایی)</option>
+      </select>
+    </div>
+
+    <div class="checkbox-row" style="margin: 8px 0 18px;">
+      <label><input type="checkbox" id="pdf-show-absent" checked /> نمایش دانش‌آموزان غایب (شرکت‌نکرده)</label>
+      <label><input type="checkbox" id="pdf-show-podium" checked /> نمایش سکوی افتخار (نفرات برتر)</label>
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="generateClassPdfPreview()">✨ ساخت پیش‌نمایش و PDF</button>
+      <button class="btn btn-outline" onclick="closeModal('modal-pdf-export')">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen PDF Print Preview Overlay -->
+<div class="pdf-preview-overlay" id="pdf-preview-overlay">
+  <div class="pdf-preview-toolbar">
+    <div class="pdf-toolbar-tip">
+      📄 برای ذخیره و ارسال در گروه، روی <strong>«ذخیره به صورت PDF»</strong> بزنید و گزینه‌ی Save as PDF را انتخاب کنید.
+    </div>
+    <div class="pdf-toolbar-actions">
+      <button class="btn btn-success btn-sm" onclick="triggerPdfPrint()">🖨️ ذخیره به صورت PDF</button>
+      <button class="btn btn-danger btn-sm" onclick="closePdfPreview()">✕ بستن</button>
+    </div>
+  </div>
+  <div id="pdf-print-sheet"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -2648,6 +3019,16 @@ function phraseInUser(normUser, userTokens, phrase) {
   return pTokens.every(pt => userTokens.some(ut => faTokensMatch(ut, pt)));
 }
 
+function phrasePartialInUser(userTokens, phrase, promptTokens) {
+  const np = normFa(phrase);
+  if (!np) return false;
+  const pTokens = np.split(' ').filter(t =>
+    t.length >= 3 && !FA_STOPWORDS.has(t) && !promptTokens.some(pt => faTokensMatch(t, pt))
+  );
+  if (!pTokens.length) return false;
+  return pTokens.some(pt => userTokens.some(ut => faTokensMatch(ut, pt)));
+}
+
 function gradePersianFill(userRaw, q) {
   const nu = normFa(userRaw);
   if (!nu) return false;
@@ -2670,32 +3051,50 @@ function gradePersianFill(userRaw, q) {
 
 function gradePersianDesc(userRaw, q) {
   const nu = normFa(userRaw);
-  if (nu.length < 3) return false;
-  const badReplies = ['نمیدونم','نمی دانم','بلد نیستم','نبلدم','هیچی','هیچ','خالی','ندانم','نمیدانم'];
+  if (nu.length < 2) return false;
+  const badReplies = ['نمیدونم','نمی دانم','بلد نیستم','نبلدم','هیچی','هیچ','خالی','ندانم','نمیدانم','نمی دونم','فکر نکنم','جواب ندارم'];
   if (badReplies.some(b => nu === b || nu === b.replace(' ', ''))) return false;
 
   const uTokens = nu.split(' ').filter(Boolean);
+  const uMeaningful = uTokens.filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
+  if (!uMeaningful.length) return false;
 
-  // 1. Concept-group matching (primary smart semantic check)
+  const promptClean = String(q.prompt || '').replace(/<[^>]*>/g, ' ');
+  const promptTokens = normFa(promptClean).split(' ').filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
+
+  // 1. Concept-group matching (relaxed & student-friendly)
   if (Array.isArray(q.conceptGroups) && q.conceptGroups.length > 0) {
     let hits = 0;
+    let partialHits = 0;
     for (const grp of q.conceptGroups) {
-      if (grp.some(kw => phraseInUser(nu, uTokens, kw))) hits++;
+      if (grp.some(kw => phraseInUser(nu, uTokens, kw))) {
+        hits++;
+      } else if (grp.some(kw => phrasePartialInUser(uTokens, kw, promptTokens))) {
+        partialHits++;
+      }
     }
-    const needed = q.minGroups || Math.min(2, q.conceptGroups.length);
+    const rawNeeded = q.minGroups || Math.min(2, q.conceptGroups.length);
+    const needed = rawNeeded <= 2 ? 1 : Math.max(2, rawNeeded - 1);
     if (hits >= needed) return true;
+    if ((hits + partialHits) >= needed && uMeaningful.length >= 2) return true;
   }
 
-  // 2. Model-answer content token similarity fallback
-  const modelTokens = normFa(q.answer).split(' ').filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
-  if (modelTokens.length > 0) {
+  // 2. Model-answer & explanation meaningful token overlap (excluding prompt words)
+  const refText = `${q.answer || ''} ${q.explanation || ''}`;
+  const refTokensRaw = normFa(refText).split(' ').filter(t => t.length >= 2 && !FA_STOPWORDS.has(t));
+  const refTokens = [];
+  for (const rt of refTokensRaw) {
+    if (promptTokens.some(pt => faTokensMatch(rt, pt))) continue;
+    if (!refTokens.some(ex => faTokensMatch(rt, ex))) refTokens.push(rt);
+  }
+  if (refTokens.length > 0) {
     let matched = 0;
-    for (const mt of modelTokens) {
-      if (uTokens.some(ut => faTokensMatch(ut, mt))) matched++;
+    for (const rt of refTokens) {
+      if (uMeaningful.some(ut => faTokensMatch(ut, rt))) matched++;
     }
-    const ratio = matched / modelTokens.length;
-    if (modelTokens.length <= 2 && matched >= 1) return true;
-    if (matched >= 2 && ratio >= 0.34) return true;
+    if (refTokens.length <= 3 && matched >= 1) return true;
+    if (matched >= 2) return true;
+    if (matched >= 1 && (matched / refTokens.length) >= 0.2) return true;
   }
   return false;
 }
@@ -29189,16 +29588,310 @@ async function executeFullReset() {
 
 function clearAllResults() { openConfirmResetModal(); }
 
-function exportCSV() {
+let lastPdfFileTitle = 'کارنامه-کلاس-۴-۲';
+
+function getFilteredTeacherResults() {
   let list = getStoredResults().slice().sort((a, b) => getRecordTimestamp(b) - getRecordTimestamp(a));
   if (teacherReportsModeFilter !== 'all') list = list.filter(r => inferExamMode(r) === teacherReportsModeFilter);
   if (teacherReportsSubjectFilter !== 'all') list = list.filter(r => inferSubId(r) === teacherReportsSubjectFilter);
-  if (!list.length) { showToast('هیچ نمره‌ای در این بخش وجود ندارد!'); return; }
-  const rows = [['ردیف', 'نام دانش‌آموز', 'نوع آزمون', 'عنوان آزمون', 'درست', 'کل', 'نمره از ۲۰', 'توصیفی', 'زمان (ثانیه)', 'تاریخ']];
-  list.forEach((r, i) => rows.push([i + 1, r.name, inferExamMode(r) === 'simulator' ? 'شبیه‌ساز امتحان' : 'آزمون اصلی', r.examTitle || '', r.correct, r.total, r.score20, getDescriptiveGrade(r.score20, r.correct, r.total).label, r.durationSec || 0, r.dateStr || '']));
-  const csv = '\uFEFF' + rows.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'nomarat-maaref-4-2.csv'; a.click();
-  showToast('📥 فایل اکسل دانلود شد!');
+  return list;
+}
+
+function openPdfExportModal() {
+  const list = getFilteredTeacherResults();
+  if (!list.length) {
+    showToast('هیچ نمره‌ای در این بخش برای خروجی PDF وجود ندارد!');
+    return;
+  }
+
+  // Group unique exam titles in newest-first order
+  const examMap = new Map();
+  list.forEach(r => {
+    const title = (r.examTitle || 'آزمون').trim();
+    if (!examMap.has(title)) {
+      examMap.set(title, { title, mode: inferExamMode(r), count: 0, students: new Set() });
+    }
+    const entry = examMap.get(title);
+    entry.count++;
+    entry.students.add(normalizeFaName(r.name));
+  });
+
+  const sel = document.getElementById('pdf-exam-select');
+  let optsHtml = '';
+  examMap.forEach(info => {
+    const icon = info.mode === 'simulator' ? '⏱' : '🎯';
+    optsHtml += `<option value="${escapeHtml(info.title)}">${icon} ${escapeHtml(info.title)} (${toFa(info.students.size)} نفر)</option>`;
+  });
+  if (examMap.size > 1) {
+    optsHtml += `<option value="__ALL__">📊 گزارش جامع (میانگین همه‌ی ${toFa(examMap.size)} آزمون فیلترشده)</option>`;
+  }
+  sel.innerHTML = optsHtml;
+  openModal('modal-pdf-export');
+}
+
+function generateClassPdfPreview() {
+  const list = getFilteredTeacherResults();
+  if (!list.length) { showToast('هیچ نمره‌ای یافت نشد!'); return; }
+
+  const selectedExam = document.getElementById('pdf-exam-select').value;
+  const sortBy = document.getElementById('pdf-sort-select').value;
+  const showAbsent = document.getElementById('pdf-show-absent').checked;
+  const showPodium = document.getElementById('pdf-show-podium').checked;
+  const isSummary = selectedExam === '__ALL__';
+
+  const filtered = isSummary
+    ? list
+    : list.filter(r => (r.examTitle || 'آزمون').trim() === selectedExam);
+
+  const students = activeConfig.students || [];
+  const rows = [];
+  const matchedNames = new Set();
+
+  students.forEach((stu, idx) => {
+    const norm = normalizeFaName(stu.name);
+    matchedNames.add(norm);
+    const stuExams = filtered.filter(r => r.studentId === stu.id || normalizeFaName(r.name) === norm);
+    if (!stuExams.length) {
+      rows.push({
+        rosterIdx: idx + 1,
+        name: stu.name,
+        participated: false,
+        score20: -1,
+        pct: -1,
+        detailText: '—',
+        grade: null
+      });
+      return;
+    }
+    if (isSummary) {
+      const avg20 = Math.round((stuExams.reduce((s, r) => s + Number(r.score20 || 0), 0) / stuExams.length) * 100) / 100;
+      const pct = Math.round((avg20 / 20) * 100);
+      rows.push({
+        rosterIdx: idx + 1,
+        name: stu.name,
+        participated: true,
+        score20: avg20,
+        pct,
+        detailText: `${toFa(stuExams.length)} آزمون`,
+        grade: getDescriptiveGrade(avg20)
+      });
+    } else {
+      // Latest attempt for this specific exam
+      const rec = stuExams[0];
+      const sc = Number(rec.score20 || 0);
+      const pct = calcPercent(rec.correct, rec.total, sc);
+      rows.push({
+        rosterIdx: idx + 1,
+        name: stu.name,
+        participated: true,
+        score20: sc,
+        pct,
+        detailText: `${toFa(rec.correct)} از ${toFa(rec.total)}`,
+        grade: getDescriptiveGrade(sc, rec.correct, rec.total)
+      });
+    }
+  });
+
+  // Include any extra student in results not currently in roster
+  filtered.forEach(r => {
+    const norm = normalizeFaName(r.name);
+    if (!norm || matchedNames.has(norm)) return;
+    matchedNames.add(norm);
+    const sc = Number(r.score20 || 0);
+    const pct = calcPercent(r.correct, r.total, sc);
+    rows.push({
+      rosterIdx: rows.length + 1,
+      name: r.name,
+      participated: true,
+      score20: sc,
+      pct,
+      detailText: isSummary ? '۱ آزمون' : `${toFa(r.correct)} از ${toFa(r.total)}`,
+      grade: getDescriptiveGrade(sc, r.correct, r.total)
+    });
+  });
+
+  const participants = rows.filter(r => r.participated);
+  const classAvg = participants.length
+    ? Math.round((participants.reduce((s, r) => s + r.score20, 0) / participants.length) * 100) / 100
+    : 0;
+  const maxScore = participants.length ? Math.max(...participants.map(r => r.score20)) : 0;
+  const khCount = participants.filter(r => r.grade && r.grade.key === 'kh').length;
+
+  // Assign competition ranks among participants
+  const rankedParticipants = participants.slice().sort((a, b) => (b.score20 - a.score20) || (b.pct - a.pct) || a.rosterIdx - b.rosterIdx);
+  let curRank = 0;
+  let lastScore = null;
+  rankedParticipants.forEach((r, i) => {
+    if (lastScore === null || Math.abs(r.score20 - lastScore) > 1e-6) {
+      curRank = i + 1;
+      lastScore = r.score20;
+    }
+    r.rank = curRank;
+  });
+
+  let displayRows = showAbsent ? rows.slice() : participants.slice();
+  if (sortBy === 'rank') {
+    displayRows.sort((a, b) => {
+      if (a.participated !== b.participated) return a.participated ? -1 : 1;
+      if (!a.participated) return a.rosterIdx - b.rosterIdx;
+      return (b.score20 - a.score20) || (b.pct - a.pct) || (a.rosterIdx - b.rosterIdx);
+    });
+  } else {
+    displayRows.sort((a, b) => a.rosterIdx - b.rosterIdx);
+  }
+
+  // Podium HTML (top 3 participants)
+  let podiumHtml = '';
+  if (showPodium && rankedParticipants.length > 0) {
+    const top3 = rankedParticipants.slice(0, 3);
+    const medals = ['🥇 نفر اول', '🥈 نفر دوم', '🥉 نفر سوم'];
+    const cardsHtml = top3.map((r, i) => {
+      const scoreFa = toFa(String(r.score20).replace('.', '/'));
+      return `<div class="pdf-podium-card rank-${i + 1}">
+        <div class="pdf-podium-medal">${medals[i]}</div>
+        <div class="pdf-podium-name">${escapeHtml(r.name)}</div>
+        <div class="pdf-podium-score">نمره: ${scoreFa} از ۲۰ (${toFa(r.pct)}٪)</div>
+      </div>`;
+    }).join('');
+    podiumHtml = `<div class="pdf-podium-box">
+      <div class="pdf-podium-title">🏆 سکوی افتخار و نفرات برتر کلاس</div>
+      <div class="pdf-podium-grid">${cardsHtml}</div>
+    </div>`;
+  }
+
+  const gradeClassMap = { kh: 'pg-kh', k: 'pg-k', gh: 'pg-gh', n: 'pg-n' };
+  const barColorMap = { kh: '#10b981', k: '#3b82f6', gh: '#f59e0b', n: '#f43f5e' };
+
+  const tableRowsHtml = displayRows.map((r, idx) => {
+    const isTop = r.participated && sortBy === 'rank' && r.rank <= 3;
+    const rankDisplay = !r.participated
+      ? toFa(idx + 1)
+      : (sortBy === 'rank'
+          ? (r.rank === 1 ? '🥇 ۱' : (r.rank === 2 ? '🥈 ۲' : (r.rank === 3 ? '🥉 ۳' : toFa(r.rank))))
+          : toFa(r.rosterIdx));
+
+    if (!r.participated) {
+      return `<tr class="pdf-row-absent">
+        <td>${rankDisplay}</td>
+        <td class="pdf-name-cell">${escapeHtml(r.name)}</td>
+        <td>—</td>
+        <td>—</td>
+        <td><span class="pdf-grade-pill pg-ab">⏳ شرکت نکرده</span></td>
+        <td>—</td>
+      </tr>`;
+    }
+
+    const scoreFa = toFa(String(r.score20).replace('.', '/'));
+    const gCls = gradeClassMap[r.grade.key] || 'pg-k';
+    const bCol = barColorMap[r.grade.key] || '#4f46e5';
+    return `<tr class="${isTop ? 'pdf-row-top' : ''}">
+      <td style="font-weight:900;">${rankDisplay}</td>
+      <td class="pdf-name-cell">${escapeHtml(r.name)}</td>
+      <td>${r.detailText}</td>
+      <td><span class="pdf-score-chip">${scoreFa}</span></td>
+      <td><span class="pdf-grade-pill ${gCls}">${r.grade.emoji} ${r.grade.label}</span></td>
+      <td>
+        <div class="pdf-bar-wrap">
+          <div class="pdf-bar-track"><div class="pdf-bar-fill" style="width:${Math.min(100, Math.max(0, r.pct))}%; background:${bCol};"></div></div>
+          <span class="pdf-bar-pct">${toFa(r.pct)}٪</span>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const schoolName = activeConfig.schoolName || 'معارف';
+  const className = activeConfig.className || '۴/۲';
+  const teacherName = activeConfig.teacherName || 'خانم قاسمی';
+  const todayFa = new Date().toLocaleDateString('fa-IR', { year: 'numeric', month: 'long', day: 'numeric' });
+  const subtitle = isSummary ? 'گزارش جامع و میانگین آزمون‌های کلاس' : selectedExam;
+
+  lastPdfFileTitle = `کارنامه-${subtitle.replace(/[\/:*?"<>|]/g, '-')}-کلاس-${className}`;
+
+  const sheetHtml = `
+    <div class="pdf-banner">
+      <div class="pdf-banner-inner">
+        <div class="pdf-school-pill">🏫 دبستان ${escapeHtml(schoolName)} • کلاس ${escapeHtml(className)}</div>
+        <div class="pdf-main-title">کارنامه‌ی نتایج آزمون آنلاین</div>
+        <div class="pdf-exam-subtitle">${escapeHtml(subtitle)}</div>
+        <div class="pdf-meta-bar">
+          <span>👩‍🏫 معلم: ${escapeHtml(teacherName)}</span>
+          <span>•</span>
+          <span>📅 تاریخ گزارش: ${todayFa}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pdf-body">
+      <div class="pdf-kpi-grid">
+        <div class="pdf-kpi-card kpi-blue">
+          <div class="pdf-kpi-val">${toFa(participants.length)} از ${toFa(rows.length)}</div>
+          <div class="pdf-kpi-lbl">تعداد شرکت‌کنندگان</div>
+        </div>
+        <div class="pdf-kpi-card kpi-indigo">
+          <div class="pdf-kpi-val">${toFa(String(classAvg).replace('.', '/'))} از ۲۰</div>
+          <div class="pdf-kpi-lbl">میانگین کلاس</div>
+        </div>
+        <div class="pdf-kpi-card kpi-green">
+          <div class="pdf-kpi-val">${toFa(khCount)} نفر</div>
+          <div class="pdf-kpi-lbl">🌟 خیلی خوب</div>
+        </div>
+        <div class="pdf-kpi-card kpi-amber">
+          <div class="pdf-kpi-val">${toFa(String(maxScore).replace('.', '/'))} از ۲۰</div>
+          <div class="pdf-kpi-lbl">🏆 بالاترین نمره</div>
+        </div>
+      </div>
+
+      ${podiumHtml}
+
+      <div class="pdf-table-wrap">
+        <table class="pdf-table">
+          <thead>
+            <tr>
+              <th style="width:54px;">${sortBy === 'rank' ? 'رتبه' : 'ردیف'}</th>
+              <th>نام و نام خانوادگی</th>
+              <th>${isSummary ? 'تعداد آزمون' : 'پاسخ درست'}</th>
+              <th>نمره از ۲۰</th>
+              <th>نتیجه توصیفی</th>
+              <th>درصد</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="pdf-footer">
+      <span>🌟 آفرین به تلاش همه‌ی دانش‌آموزان عزیز کلاس ${escapeHtml(className)}</span>
+      <span>سامانه آزمون آنلاین مدرسه ${escapeHtml(schoolName)} • ${escapeHtml(teacherName)}</span>
+    </div>
+  `;
+
+  document.getElementById('pdf-print-sheet').innerHTML = sheetHtml;
+  closeModal('modal-pdf-export');
+  document.getElementById('pdf-preview-overlay').classList.add('open');
+  document.getElementById('pdf-preview-overlay').scrollTop = 0;
+}
+
+function triggerPdfPrint() {
+  const prevTitle = document.title;
+  document.title = lastPdfFileTitle;
+  document.body.classList.add('printing-pdf');
+  const cleanup = () => {
+    document.body.classList.remove('printing-pdf');
+    document.title = prevTitle;
+  };
+  window.addEventListener('afterprint', cleanup, { once: true });
+  setTimeout(() => {
+    window.print();
+    setTimeout(cleanup, 1500);
+  }, 120);
+}
+
+function closePdfPreview() {
+  document.body.classList.remove('printing-pdf');
+  document.getElementById('pdf-preview-overlay').classList.remove('open');
 }
 
 async function sendResultToCloud(record) {
